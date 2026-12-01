@@ -191,6 +191,7 @@ input[type="checkbox"] { width: 15px; height: 15px; margin: 0; accent-color: var
 .note code { font-family: var(--mono); font-size: 11px; }
 
 .tip { position: fixed; z-index: 10; pointer-events: none; background: var(--tip-bg); color: var(--tip-fg); padding: 8px 10px; border-radius: 9px; font-size: 12px; max-width: 360px; box-shadow: 0 6px 24px rgb(0 0 0 / .18); display: flex; flex-direction: column; gap: 2px; }
+.tip[hidden] { display: none; } /* sans ça, display: flex l'emporte sur l'attribut hidden */
 .tip b { font-weight: 650; }
 .tip .tp { font-size: 11px; opacity: .7; word-break: break-all; }
 .tip .t3 { opacity: .65; }
@@ -574,6 +575,8 @@ function showTip(n, e) {
   tip.style.top = Math.max(4, y) + "px";
 }
 function hideTip() { tip.hidden = true; }
+// La bulle suit la souris : un défilement sans mouvement la laisserait sur une autre tuile.
+addEventListener("scroll", hideTip, { passive: true, capture: true });
 
 // ─── Recommandations ─────────────────────────────────────────────────────────
 const PIN = `<svg viewBox="0 0 16 16"><path d="M2 8h9M8 4l4 4-4 4"/></svg>`;
