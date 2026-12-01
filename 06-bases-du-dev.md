@@ -1,4 +1,4 @@
-# Les bases du code
+# Les bases du dev
 
 L'IA écrit le code. Ton travail : savoir où tu es, ce qui tourne, ce qui a changé, et comment revenir en arrière. Ces neuf notions suffisent pour ça.
 
@@ -39,8 +39,10 @@ Tout ce qui concerne un projet vit dans un seul dossier. Ce qu'on y croise :
 ## 3. Ce qui tourne où
 
 - **Le front** : ce qui s'affiche dans le navigateur (HTML, CSS, JavaScript). Le visiteur peut tout lire, donc jamais de secret dedans.
-- **Le back** (serveur, API) : du code qui tourne sur une machine à part. Il garde les secrets et parle à la base de données.
+- **Le back** (serveur) : du code qui tourne sur une machine à part. Il garde les secrets et parle à la base de données.
 - **La base de données** : là où les données restent quand on ferme la page.
+- **L'API** : la porte par laquelle deux logiciels se parlent. Le front demande « les annonces de Paris », le back répond avec des données (souvent en JSON).
+- **Le framework** : une boîte à outils qui impose une organisation au code (React, Next.js, Astro pour le web). On en choisit un et on s'y tient.
 
 En local, un projet se lance avec une commande (souvent `npm run dev`) et répond sur une adresse comme `http://localhost:3000`. `localhost`, c'est ton Mac ; `3000`, le port, une porte d'entrée parmi d'autres. Ça ne marche que tant que la commande tourne dans le Terminal, et personne d'autre que toi ne le voit.
 

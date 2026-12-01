@@ -46,9 +46,12 @@
 | `claude -c` | reprendre la dernière conversation |
 | `/init` | créer le fichier CLAUDE.md du projet |
 | `/clear` | repartir d'une conversation vide |
+| `/compact` | résumer la conversation pour libérer de la place |
+| `/model` | changer de modèle |
+| `/design` | créer, modifier ou synchroniser un projet Claude Design |
 | Maj + Tab | changer de mode : normal, modifications acceptées, plan |
 | Échap | interrompre Claude |
-| Échap deux fois | repartir d'un message précédent |
+| Échap deux fois, ou `/rewind` | revenir à un point précédent |
 | `@fichier` | désigner un fichier précis |
 | `!commande` | lancer une commande du Terminal sans quitter Claude |
 
