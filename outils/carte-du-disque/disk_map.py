@@ -346,7 +346,7 @@ DEV_CACHES = ["Library/Caches/pip", "Library/Caches/Yarn", ".yarn/berry/cache", 
               ".gradle/wrapper/dists", ".m2/repository", ".cargo/registry", ".cargo/git", ".nvm/.cache",
               ".pnpm-store", "Library/pnpm/store"]
 # Sans HOMEBREW_NO_AUTOREMOVE, brew cleanup désinstalle aussi les dépendances « orphelines » :
-# le 27/10/2026, il a retiré python@3.14 et cassé tous les venvs construits dessus.
+# il peut retirer un python@3.x jugé inutile et casser tous les venvs construits dessus.
 CACHE_COMMANDS = {".cache/uv": "uv cache clean",
                   "Library/Caches/Homebrew": "HOMEBREW_NO_AUTOREMOVE=1 brew cleanup --prune=all",
                   "Library/pnpm/store": "pnpm store prune", ".pnpm-store": "pnpm store prune",
@@ -515,7 +515,7 @@ class Analysis:
         return any(path == c or path.startswith(c + "/") for c in self.claimed)
 
     def app_caches(self):
-        """Dossiers de cache dans les données d'apps, hors Claude (l'app qui fait tourner ce scan)."""
+        """Dossiers de cache dans les données d'apps, hors Claude (qui peut faire tourner ce scan) et Docker (à part)."""
         out = []
         roots = [self.abs("Library/Application Support"), self.abs("Library/Caches")]
         cont = self.index.get(self.abs("Library/Containers"), {})
@@ -549,8 +549,9 @@ class Analysis:
     def stale_dirs(self):
         """Plus hauts dossiers sans modification depuis un an, là où vivent les fichiers perso."""
         out, limit = [], self.now - STALE_DAYS * DAY
-        bases = [(self.abs(p), d) for p, d in (("Workspace", 3), ("Documents", 2), ("Desktop", 2),
-                                                  ("Movies", 1), ("Downloads", 1), ("Projects", 2))]
+        bases = [(self.abs(p), d) for p, d in (("Workspace", 3), ("code", 2), ("Projects", 2), ("Developer", 2),
+                                                  ("GitHub", 2), ("dev", 2), ("Documents", 2), ("Desktop", 2),
+                                                  ("Movies", 1), ("Downloads", 1))]
         bases.append((HOME, 1))  # dossiers cachés oubliés : .minikube, .vagrant.d…
 
         def visit(node, path, depth):

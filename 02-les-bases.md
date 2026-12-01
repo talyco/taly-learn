@@ -1,6 +1,6 @@
 # Les bases du code
 
-L'IA écrit le code. Ton travail : savoir où tu es, ce qui tourne, ce qui a changé, et comment revenir en arrière. Ces huit notions suffisent pour ça.
+L'IA écrit le code. Ton travail : savoir où tu es, ce qui tourne, ce qui a changé, et comment revenir en arrière. Ces neuf notions suffisent pour ça.
 
 ## 1. Le terminal
 
@@ -113,3 +113,21 @@ En local, toi seul vois le projet. Pour lui donner une adresse publique, on le d
 - une app avec un serveur : Vercel, Cloudflare Workers, Render.
 
 Le schéma est presque toujours le même : le code est sur GitHub, l'hébergeur le récupère à chaque `git push` et met le site à jour. Les secrets ne passent pas par GitHub : ils se saisissent dans les réglages de l'hébergeur (les « variables d'environnement »).
+
+## 9. Ce qu'on modifie où
+
+Un projet en ligne existe en trois exemplaires, plus ses données :
+
+| Où | Ce que c'est | Ce qu'on y modifie |
+|---|---|---|
+| Ton Mac | ta copie de travail | le code, avec Claude |
+| GitHub | la copie de référence, avec tout l'historique | rien à la main : on y envoie ses commits |
+| L'hébergeur | la version que voient les visiteurs | rien : elle se refait à partir de GitHub |
+| La base de données, le CMS | les contenus : textes, annonces, comptes | depuis l'interface d'administration, pas dans le code |
+
+Le sens est toujours le même : ton Mac, puis GitHub, puis en ligne. Une retouche faite directement sur le serveur saute au déploiement suivant.
+
+Deux questions avant de demander quelque chose à Claude :
+
+- **Code ou contenu ?** La mise en page, un bouton, un calcul, c'est du code. Un texte, un prix, une annonce, c'est souvent du contenu, qui se change dans l'administration sans toucher au code.
+- **Suis-je sur la dernière version ?** `git pull` avant de commencer, surtout si d'autres travaillent sur le projet.
